@@ -1,0 +1,10 @@
+# The Pi uses Debian packages (pi/install.sh installs them); versions tested on the lamp:
+#   python3-numpy 2.2.4, python3-scipy 1.15.3, python3-serial 3.5, python3-smbus2 0.4.3,
+#   python3-lgpio 0.2.2, python3-paho-mqtt 2.1.0, mosquitto 2.0.21
+# Equivalent pip pins, for reference:
+numpy==2.2.4
+scipy==1.15.3
+pyserial==3.5
+smbus2==0.4.3
+lgpio==0.2.2.0
+paho-mqtt==2.1.0

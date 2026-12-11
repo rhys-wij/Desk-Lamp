@@ -1,0 +1,18 @@
+[Unit]
+Description=Desk lamp service
+After=network-online.target mosquitto.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+User=rhys
+WorkingDirectory=/home/rhys/desklamp/pi
+ExecStart=/usr/bin/python3 -m service
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+# SIGTERM: stop the tracker, light off, publish offline, exit
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

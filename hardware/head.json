@@ -1,0 +1,58 @@
+{
+  "motor_half_steps_per_rev": 4075.8,
+  "axes": {
+    "pan": {
+      "board": "uln1",
+      "gear": 4.0,
+      "unit": "deg",
+      "sign": 1,
+      "sign_checked": true,
+      "cad_limits": [
+        -149.18,
+        190.82
+      ],
+      "soft_limits": [
+        -15.0,
+        100.0
+      ],
+      "rate": 300,
+      "hold": false
+    },
+    "tilt": {
+      "board": "uln3",
+      "gear": 3.0,
+      "unit": "deg",
+      "sign": -1,
+      "sign_checked": true,
+      "cad_limits": [
+        -68.924,
+        132.94
+      ],
+      "soft_limits": [
+        -66.92,
+        35.98
+      ],
+      "rate": 600,
+      "hold": false
+    },
+    "zoom": {
+      "board": "uln2",
+      "gear": 2.0,
+      "unit": "mm",
+      "mm_per_barrel_rev": 108.0,
+      "sign": -1,
+      "sign_checked": false,
+      "cad_limits": [
+        8.15,
+        74.459
+      ],
+      "soft_limits": [
+        37.54,
+        72.5
+      ],
+      "rate": 500,
+      "backlash_mm": 0.4,
+      "hold": false
+    }
+  }
+}

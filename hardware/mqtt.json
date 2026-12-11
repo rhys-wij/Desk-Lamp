@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "host": "localhost",
+  "port": 1883,
+  "ws_port": 9001,
+  "lan_host": "lamp-pi.local",
+  "device": "lamp1"
+}

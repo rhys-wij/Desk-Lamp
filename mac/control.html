@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk lamp: MQTT control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- MQTT over WebSockets to the lamp's broker. Credentials: config.local.js (mac/get_creds.sh). -->
+<script src="vendor/mqtt.min.js"></script>
+<script src="config.local.js"></script>
+<style>
+  :root { --bg:#14161a; --panel:#1d2026; --line:#2c313a; --text:#e6e8eb; --dim:#8b929c; --acc:#f2b84b; --ok:#5cc489; --bad:#e5645c; --snd:#5aa9e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .pill { padding:2px 10px; border-radius:12px; background:var(--line); color:var(--dim); font-size:12px; }
+  .pill.ok { background:#1f3a2b; color:var(--ok); } .pill.bad { background:#3d2120; color:var(--bad); }
+  main { display:grid; grid-template-columns: minmax(420px, 1.4fr) minmax(300px, 1fr); gap:14px; padding:14px 18px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:0 0 8px; font-weight:600; }
+  canvas { width:100%; display:block; background:#101215; border-radius:6px; cursor:crosshair; touch-action:none; }
+  .row { display:flex; gap:8px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+  button { background:var(--line); color:var(--text); border:1px solid #3a404b; border-radius:6px; padding:6px 14px; font:inherit; cursor:pointer; }
+  button.on { background:var(--acc); color:#1a1405; border-color:var(--acc); }
+  input[type=range] { flex:1; accent-color:var(--acc); }
+  .kv { display:grid; grid-template-columns: 110px 1fr; gap:2px 10px; font-variant-numeric:tabular-nums; }
+  .kv div:nth-child(odd) { color:var(--dim); }
+  #log { height:220px; overflow:auto; font:12px/1.45 ui-monospace, Menlo, monospace; color:var(--dim); white-space:pre-wrap; }
+  .legend span { margin-right:12px; font-size:12px; color:var(--dim); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+  small { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Desk lamp</h1>
+  <span id="conn" class="pill">connecting…</span>
+  <span id="lamp" class="pill">lamp: ?</span>
+  <span id="mode" class="pill">mode: ?</span>
+  <small id="broker"></small>
+</header>
+<main>
+  <section>
+    <h2>Desk (seen from above; your right is right, forward is up)</h2>
+    <canvas id="map" width="900" height="560"></canvas>
+    <div class="legend row">
+      <span><i class="dot" style="background:var(--acc)"></i>spot (head)</span>
+      <span><i class="dot" style="background:var(--snd)"></i>sound detections</span>
+      <span><i class="dot" style="background:#fff;opacity:.6"></i>tape marks</span>
+      <span>click or drag inside the box to aim the spot</span>
+    </div>
+  </section>
+  <div style="display:flex; flex-direction:column; gap:14px;">
+    <section>
+      <h2>Mode</h2>
+      <div class="row">
+        <button data-mode="follow">Follow sound</button>
+        <button data-mode="watch">Watch only</button>
+        <button data-mode="stop">Stop</button>
+      </div>
+      <h2 style="margin-top:12px">Light</h2>
+      <div class="row"><input id="duty" type="range" min="0" max="100" step="1" value="0"><span id="dutyv" style="width:44px">0 %</span><button id="off">Off</button></div>
+      <h2 style="margin-top:12px">Zoom (for the next aim)</h2>
+      <div class="row"><input id="zoom" type="range" min="20" max="72" step="1" value="45"><span id="zoomv" style="width:56px">45 mm</span></div>
+    </section>
+    <section>
+      <h2>State (retained topics)</h2>
+      <div class="kv">
+        <div>head pan / tilt</div><div id="k_pt">–</div>
+        <div>zoom</div><div id="k_z">–</div>
+        <div>light duty</div><div id="k_l">–</div>
+        <div>arm IMUs</div><div id="k_pose">–</div>
+        <div>last ping</div><div id="k_det">–</div>
+        <div>command latency</div><div id="k_lat">–</div>
+      </div>
+    </section>
+    <section>
+      <h2>Messages</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+<script>
+const C = window.DESKLAMP_MQTT || {};
+const DEV = C.device || "lamp1", BASE = `desklamp/${DEV}`;
+const url = `ws://${C.host || "lamp-pi.local"}:${C.ws_port || 9001}`;
+document.getElementById("broker").textContent = url + "  " + BASE + "/#";
+const ptz = h => h ? [h.pan, h.tilt, h.zoom].join(",") : "";
+const S = { box: null, tape: null, head: null, light: null, dets: [], aim: null, status: null, pending: {} };
+const $ = id => document.getElementById(id);
+function log(s) { const el = $("log"); el.textContent = new Date().toLocaleTimeString() + "  " + s + "\n" + el.textContent.slice(0, 20000); }
+
+if (!C.password) { $("conn").textContent = "no credentials: run mac/get_creds.sh"; $("conn").className = "pill bad"; }
+const client = mqtt.connect(url, { username: C.user, password: C.password, clientId: "desklamp-mac-page-" + Math.random().toString(16).slice(2, 8),
+                                   reconnectPeriod: 2000, connectTimeout: 5000, clean: true });
+client.on("connect", () => { $("conn").textContent = "broker connected"; $("conn").className = "pill ok"; client.subscribe(BASE + "/#", { qos: 1 }); log("connected to " + url); });
+client.on("close", () => { $("conn").textContent = "broker disconnected"; $("conn").className = "pill bad"; });
+client.on("error", e => log("error: " + e.message));
+
+function send(cmd, payload) {
+  const id = Math.random().toString(36).slice(2, 8), t = Date.now() / 1000;
+  S.pending[id] = { cmd, t, head0: ptz(S.head) };
+  client.publish(`${BASE}/cmd/${cmd}`, JSON.stringify({ ...payload, id, t_sent: t }), { qos: 1 });
+  log(`→ cmd/${cmd} ${JSON.stringify(payload)}`);
+}
+
+client.on("message", (topic, buf) => {
+  let p; try { p = JSON.parse(buf.toString()); } catch { return; }
+  const sub = topic.slice(BASE.length + 1), now = Date.now() / 1000;
+  if (sub === "status") {
+    S.status = p;
+    $("lamp").textContent = p.online ? "lamp online" : "lamp OFFLINE"; $("lamp").className = "pill " + (p.online ? "ok" : "bad");
+    if (p.mode) $("mode").textContent = "mode: " + p.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === p.mode || (b.dataset.mode === "stop" && p.mode === "idle")));
+    if (p.box_RF) S.box = p.box_RF; if (p.tape_RF) S.tape = p.tape_RF;
+  } else if (sub === "head") {
+    S.head = p; S.aim = p.desk_RF || S.aim;
+    $("k_pt").textContent = `${p.pan?.toFixed(1)}° / ${p.tilt?.toFixed(1)}°`; $("k_z").textContent = `${p.zoom?.toFixed(1)} mm`;
+    for (const [id, q] of Object.entries(S.pending)) if (q.cmd === "aim" && q.acc && ptz(p) !== q.head0) {
+      $("k_lat").textContent = `accepted ${(q.acc * 1000).toFixed(0)} ms, first axis arrived ${((now - q.t)).toFixed(2)} s`; delete S.pending[id];
+    }
+  } else if (sub === "light") {
+    S.light = p; $("k_l").textContent = `${p.duty} %`;
+  } else if (sub === "pose") {
+    $("k_pose").textContent = ["lower", "upper", "head"].map(k => p[k] == null ? "" : `${k} ${p[k].toFixed(1)}°`).join("  ");
+  } else if (sub === "detection") {
+    if (p.sound_RF && p.present) S.dets.push({ R: p.sound_RF[0], F: p.sound_RF[1], t: now, c: p.confirmed });
+    S.dets = S.dets.filter(d => now - d.t < 20);
+    $("k_det").textContent = `#${p.ping} ${p.state}${p.present ? `, ${p.snr_db?.toFixed?.(1)} dB` : ""}${p.confirmed ? ", confirmed" : ""} (${p.proc_ms} ms)`;
+    if (p.aim && p.aim.desk_RF) S.aim = p.aim.desk_RF;
+  } else if (sub === "reply") {
+    const q = S.pending[p.id];
+    if (q) { q.acc = now - q.t; if (q.cmd !== "aim") { $("k_lat").textContent = `${q.cmd}: done in ${(q.acc * 1000).toFixed(0)} ms`; delete S.pending[p.id]; } }
+    log(`← reply ${p.cmd}: ${p.ok ? "ok" : "REFUSED"} ${typeof p.out === "string" ? p.out : JSON.stringify(p.out)}`);
+  } else if (sub === "event") {
+    log(`event ${p.type}`);
+  }
+  draw();
+});
+
+// ---- desk map ----
+const cv = $("map"), g = cv.getContext("2d");
+function frame() {
+  const b = S.box || { R: [-94, -4], F: [-12, 28] }, pad = 14;
+  const R0 = b.R[0] - pad, R1 = b.R[1] + pad, F0 = b.F[0] - pad, F1 = b.F[1] + pad;
+  const s = Math.min(cv.width / (R1 - R0), cv.height / (F1 - F0));
+  const ox = (cv.width - s * (R1 - R0)) / 2, oy = (cv.height - s * (F1 - F0)) / 2;
+  return { b, toXY: (R, F) => [ox + (R - R0) * s, cv.height - oy - (F - F0) * s], toRF: (x, y) => [R0 + (x - ox) / s, F0 + (cv.height - oy - y) / s], s };
+}
+function draw() {
+  const f = frame(), now = Date.now() / 1000;
+  g.clearRect(0, 0, cv.width, cv.height);
+  // grid every 10 cm
+  g.strokeStyle = "#1c2026"; g.lineWidth = 1;
+  for (let R = Math.ceil(f.toRF(0, 0)[0] / 10) * 10; f.toXY(R, 0)[0] < cv.width; R += 10) { const [x] = f.toXY(R, 0); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, cv.height); g.stroke(); }
+  for (let F = Math.ceil(f.toRF(0, cv.height)[1] / 10) * 10; f.toXY(0, F)[1] > 0; F += 10) { const [, y] = f.toXY(0, F); g.beginPath(); g.moveTo(0, y); g.lineTo(cv.width, y); g.stroke(); }
+  // allowed box
+  const [x0, y0] = f.toXY(f.b.R[0], f.b.F[1]), [x1, y1] = f.toXY(f.b.R[1], f.b.F[0]);
+  g.strokeStyle = "#4a515c"; g.setLineDash([6, 5]); g.strokeRect(x0, y0, x1 - x0, y1 - y0); g.setLineDash([]);
+  // tape quad
+  if (S.tape) {
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 2; g.beginPath();
+    S.tape.forEach(([R, F], i) => { const [x, y] = f.toXY(R, F); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke();
+    S.tape.forEach(([R, F], i) => { const [x, y] = f.toXY(R, F); g.fillStyle = "#fff"; g.fillRect(x - 4, y - 4, 8, 8); g.fillStyle = "#8b929c"; g.font = "12px system-ui"; g.fillText("ABDC"[i], x + 7, y - 6); });
+  }
+  // detections, fading over 20 s
+  for (const d of S.dets) {
+    const [x, y] = f.toXY(d.R, d.F), a = Math.max(0, 1 - (now - d.t) / 20);
+    g.fillStyle = `rgba(90,169,230,${a})`; g.beginPath(); g.arc(x, y, d.c ? 7 : 4, 0, 7); g.fill();
+  }
+  // spot
+  if (S.aim) {
+    const [x, y] = f.toXY(S.aim[0], S.aim[1]);
+    g.strokeStyle = "#f2b84b"; g.fillStyle = "rgba(242,184,75,.25)"; g.lineWidth = 2;
+    g.beginPath(); g.arc(x, y, 9 * f.s / 4, 0, 7); g.fill(); g.stroke();
+  }
+  // array origin marker if visible
+  const [ax, ay] = f.toXY(0, 0);
+  if (ax > 0 && ax < cv.width) { g.fillStyle = "#8b929c"; g.font = "11px system-ui"; g.fillText("under array", ax - 28, ay + 16); g.fillRect(ax - 2, ay - 2, 4, 4); }
+}
+let dragging = false, lastSend = 0, queued = null;
+function aimAt(ev) {
+  const r = cv.getBoundingClientRect(), f = frame();
+  let [R, F] = f.toRF((ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height);
+  R = Math.min(Math.max(R, f.b.R[0]), f.b.R[1]); F = Math.min(Math.max(F, f.b.F[0]), f.b.F[1]);   // the Pi clamps too
+  S.aim = [R, F]; draw();
+  queued = { R: +R.toFixed(1), F: +F.toFixed(1), zoom: +$("zoom").value };
+  if (Date.now() - lastSend > 400) flush();
+}
+function flush() { if (queued) { send("aim", queued); queued = null; lastSend = Date.now(); } }
+cv.addEventListener("pointerdown", e => { dragging = true; cv.setPointerCapture(e.pointerId); aimAt(e); });
+cv.addEventListener("pointermove", e => { if (dragging) aimAt(e); });
+cv.addEventListener("pointerup", () => { dragging = false; flush(); });
+setInterval(() => { if (!dragging) flush(); draw(); }, 500);
+
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => send("mode", { mode: b.dataset.mode }));
+let dutyT = null;
+$("duty").oninput = () => { $("dutyv").textContent = $("duty").value + " %"; clearTimeout(dutyT); dutyT = setTimeout(() => send("light", { duty: +$("duty").value }), 250); };
+$("off").onclick = () => { $("duty").value = 0; $("dutyv").textContent = "0 %"; send("light", { off: true }); };
+$("zoom").oninput = () => $("zoomv").textContent = $("zoom").value + " mm";
+draw();
+</script>
+</body>
+</html>

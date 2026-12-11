@@ -1,0 +1,72 @@
+{
+  "cob": "6.8mm",
+  "cobs": {
+    "9mm": {
+      "part": "BXRV-TR-2765G-10A0-A-23",
+      "vf_v": 17.5,
+      "v_led": 20,
+      "r_s_ohm": 1.1,
+      "limit_ma_channel": 220,
+      "limit_ma_total": 440
+    },
+    "6.8mm": {
+      "part": "BXRV-TR-2765G-06A0-B-23",
+      "vf_v": 37.0,
+      "v_led": 48,
+      "r_s_ohm": 3.2,
+      "limit_ma_channel": 100,
+      "limit_ma_total": 180,
+      "offset_ma": 1.75,
+      "v_led_source": "Netgear FS108P PoE adapter, 48 V (not current-limited; fuse on +V_LED)"
+    },
+    "1w": {
+      "part": "generic 1 W single-colour COB (specs TBC)",
+      "vf_v": null,
+      "v_led": null,
+      "r_s_ohm": 1.1,
+      "limit_ma_channel": 80,
+      "limit_ma_total": 80
+    }
+  },
+  "r1_ohm": 47000,
+  "r2_ohm": 3900,
+  "r2_worst_ohm": 4700,
+  "v_gpio": 3.3,
+  "offset_ma": 6,
+  "v_ref_full": {
+    "warm": 0.255,
+    "cool": null
+  },
+  "cal": {
+    "9mm/warm": {
+      "slope_ma_per_pct": 2.32224,
+      "intercept_ma": -5.088,
+      "r2": 0.999997,
+      "n": 10,
+      "cob": "9mm",
+      "r_s_ohm": 1.1
+    }
+  },
+  "pwm": {
+    "chip": "auto",
+    "channel": {
+      "warm": 0,
+      "cool": 1
+    },
+    "gpio": {
+      "warm": 12,
+      "cool": 13
+    },
+    "freq_hz": 5000,
+    "max_freq_hz": 10000
+  },
+  "ramp_frac_per_100ms": 0.2,
+  "kelvin": {
+    "t0": 2700,
+    "t1": 6500
+  },
+  "enabled": {
+    "warm": true,
+    "cool": false
+  }
+}

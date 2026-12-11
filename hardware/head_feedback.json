@@ -1,0 +1,105 @@
+{
+  "enabled": true,
+  "imu": "beam",
+  "ref_imu": "head",
+  "bias_secs": 0.15,
+  "tail_secs": 0.12,
+  "settle_secs": 0.15,
+  "read_secs": 0.25,
+  "pose_tol_deg": 2.0,
+  "arm_move_deg": 3.0,
+  "pan": {
+    "enabled": true,
+    "gain": 1.0214,
+    "tol_deg": 0.6,
+    "tol_frac": 0.04,
+    "max_corrections": 4,
+    "max_rel_err": 0.5,
+    "relabel_base_deg": 5.0,
+    "relabel_frac": 0.35,
+    "gain_spread": 0.201,
+    "lost_pct_at_cal": [
+      0.0,
+      -1.2,
+      3.8,
+      3.0,
+      1.6,
+      3.2
+    ]
+  },
+  "tilt": {
+    "enabled": true,
+    "hinge": [
+      -0.74079,
+      -0.67056,
+      -0.03978
+    ],
+    "centre": [
+      0.04131,
+      0.01592
+    ],
+    "s": -1.0,
+    "c": -49.902,
+    "a": 2.3746,
+    "b": -3.0227,
+    "phase_ref": 144.511,
+    "pan_span": [
+      36.79,
+      98.61
+    ],
+    "ref_g": [
+      -1.00497,
+      -0.02652,
+      0.3804
+    ],
+    "tol_deg": 0.6,
+    "max_corrections": 4,
+    "max_jump_deg": 15.0,
+    "relabel_base_deg": 5.0,
+    "relabel_frac": 0.35,
+    "rms_deg": null,
+    "worst_deg": 1.587,
+    "radius_g": 0.9824,
+    "ref_spread_deg": 0.17,
+    "off_plane_g": 0.0133,
+    "label_dev_deg": [
+      2.28,
+      1.68,
+      1.11,
+      0.62,
+      0.5,
+      0.13,
+      -0.01,
+      1.7,
+      1.61,
+      0.74,
+      0.26,
+      0.15,
+      -0.24,
+      -0.34,
+      2.21,
+      1.5,
+      1.5,
+      1.01,
+      0.88,
+      0.48,
+      0.34
+    ],
+    "pan_scale": 0.97905
+  },
+  "down_ref": {
+    "beam_acc_g": [
+      0.05804,
+      0.00203,
+      0.99887
+    ],
+    "extrusion_acc_g": [
+      -1.00513,
+      -0.01472,
+      0.3744
+    ],
+    "pan_label": 0.0,
+    "note": "beam pointing straight down (set by hand): absolute tilt anchor = point_model straight_down_deg | label 0.0 = the tilt label it was taken at (Home 19:01)",
+    "label": 0.0
+  }
+}

@@ -1,0 +1,74 @@
+; PDM clock + parallel capture. in_base = GP0, side-set = CLOCK (GP27).
+; One 32-bit word per sample: bit i = GPIO i.
+;
+; `push noblock` instead of autopush: if the RX FIFO is full (no DMA
+; running) the word is dropped and the SM keeps going, so the PDM clock
+; never stalls. `in` samples the pins as they were just before this
+; instruction's side-set edge.
+
+; Sample at the falling edge (data driven on rising edge).
+.program pdm_fall
+.side_set 1
+.wrap_target
+    push noblock    side 1
+    in pins, 32     side 0
+.wrap
+
+; Sample at the rising edge (data driven on falling edge).
+.program pdm_rise
+.side_set 1
+.wrap_target
+    push noblock    side 0
+    in pins, 32     side 1
+.wrap
+
+; Both edges: two words per PDM clock, [rising-edge sample, falling-edge sample].
+; Four instructions per clock, so the SM divider is half of the other two.
+.program pdm_both
+.side_set 1
+.wrap_target
+    in pins, 32     side 1
+    push noblock    side 1
+    in pins, 32     side 0
+    push noblock    side 0
+.wrap
+
+; Single-pin tap for streaming one mic (in_base = that mic's DATA pin).
+; Runs at full sysclk, follows the CLOCK pin (GP27, absolute) and samples
+; just after the chosen edge; the data line holds its value through the
+; following half-cycle, so this reads the bit valid at that edge.
+; Autopush 32: first sample ends up in bit 0.
+.program pdm_tap_fall
+.wrap_target
+    wait 1 gpio 27
+    wait 0 gpio 27
+    in pins, 1
+.wrap
+
+.program pdm_tap_rise
+.wrap_target
+    wait 0 gpio 27
+    wait 1 gpio 27
+    in pins, 1
+.wrap
+
+; Extra PDM clock outputs, no capture: same 4-instruction cycle as pdm_both
+; (high, high, low, low), started in sync with the capture SM so every clock
+; pin is phase-locked to GP27. One program per side-set width.
+.program clk_out1
+.side_set 1
+.wrap_target
+    nop             side 1
+    nop             side 1
+    nop             side 0
+    nop             side 0
+.wrap
+
+.program clk_out2
+.side_set 2
+.wrap_target
+    nop             side 3
+    nop             side 3
+    nop             side 0
+    nop             side 0
+.wrap

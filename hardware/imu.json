@@ -1,0 +1,195 @@
+{
+  "imus": {
+    "lower": {
+      "bus": 1,
+      "addr": 104,
+      "where": "arm lower section (Bar 1 or 2)",
+      "along_bar": null,
+      "cal": {
+        "gyro_bias_dps": [
+          -2.7029,
+          3.4077,
+          -0.7333
+        ],
+        "gyro_noise_dps": [
+          0.0468,
+          0.0535,
+          0.0614
+        ],
+        "accel_mean_g": [
+          0.449,
+          -0.89469,
+          0.15337
+        ],
+        "accel_noise_g": [
+          0.00231,
+          0.00207,
+          0.00341
+        ],
+        "pitch_deg": -26.319,
+        "roll_deg": -80.273,
+        "pitch_noise_deg": 0.133,
+        "n": 406,
+        "who_am_i": "0x74"
+      },
+      "mount": {
+        "hinge": [
+          0.034,
+          0.186,
+          0.982
+        ],
+        "sign": 1,
+        "offset_deg": 25.596,
+        "ref_angle_deg": -38.0,
+        "ref_accel_g": [
+          0.4501,
+          -0.8942,
+          0.1539
+        ],
+        "phase_sd_deg": 0.387,
+        "n": 134,
+        "note": "phone: bar 38 deg from vertical, away from head; hinge from two poses; sign inferred"
+      }
+    },
+    "upper": {
+      "bus": 1,
+      "addr": 105,
+      "where": "arm upper section (Bar 3 or 4)",
+      "along_bar": null,
+      "cal": {
+        "gyro_bias_dps": [
+          -0.9466,
+          -2.6793,
+          -1.0482
+        ],
+        "gyro_noise_dps": [
+          0.086,
+          0.1047,
+          0.0963
+        ],
+        "accel_mean_g": [
+          0.62889,
+          0.78993,
+          0.01079
+        ],
+        "accel_noise_g": [
+          0.00265,
+          0.00214,
+          0.00363
+        ],
+        "pitch_deg": -38.522,
+        "roll_deg": 89.217,
+        "pitch_noise_deg": 0.1428,
+        "n": 425,
+        "who_am_i": "0x74"
+      },
+      "mount": {
+        "hinge": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sign": 1,
+        "offset_deg": -25.48,
+        "ref_angle_deg": 26.0,
+        "ref_accel_g": [
+          0.6292,
+          0.7905,
+          0.0158
+        ],
+        "phase_sd_deg": 0.208,
+        "n": 138,
+        "note": "phone: bar 26 deg from vertical, towards head; sign inferred"
+      }
+    },
+    "head": {
+      "bus": 3,
+      "addr": 104,
+      "where": "head 2020 extrusion (pan bracket)",
+      "along_bar": null,
+      "cal": {
+        "gyro_bias_dps": [
+          -1.6365,
+          1.3224,
+          -2.075
+        ],
+        "gyro_noise_dps": [
+          0.1003,
+          0.08,
+          0.0666
+        ],
+        "accel_mean_g": [
+          -1.00437,
+          -0.07169,
+          0.32267
+        ],
+        "accel_noise_g": [
+          0.00228,
+          0.00246,
+          0.00424
+        ],
+        "pitch_deg": 71.783,
+        "roll_deg": -12.526,
+        "pitch_noise_deg": 0.2172,
+        "n": 425,
+        "who_am_i": "0x74"
+      },
+      "mount": {
+        "hinge": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sign": 1,
+        "offset_deg": 179.821,
+        "ref_angle_deg": 4.0,
+        "ref_accel_g": [
+          -1.004,
+          -0.0734,
+          0.3236
+        ],
+        "phase_sd_deg": 0.332,
+        "n": 138,
+        "note": "phone: extrusion head end 4 deg down; hinge assumed board z; sign UNCHECKED"
+      }
+    },
+    "beam": {
+      "bus": 3,
+      "addr": 105,
+      "where": "moving head (pan/tilt stage, with the LED); AD0 to 3V3 = 0x69. Used by head/feedback.py to close the pan/tilt loop",
+      "along_bar": null,
+      "cal": {
+        "gyro_bias_dps": [
+          -3.8742,
+          1.7921,
+          -1.4472
+        ],
+        "gyro_noise_dps": [
+          0.3122,
+          0.457,
+          0.3433
+        ],
+        "accel_mean_g": [
+          0.07967,
+          -0.00207,
+          0.99808
+        ],
+        "accel_noise_g": [
+          0.00472,
+          0.00483,
+          0.00692
+        ],
+        "pitch_deg": -4.564,
+        "roll_deg": -0.119,
+        "pitch_noise_deg": 0.277,
+        "n": 421,
+        "who_am_i": "0x68"
+      }
+    }
+  },
+  "rate_hz": 100,
+  "dlpf": 3,
+  "gyro_lsb_per_dps": 131.0,
+  "accel_lsb_per_g": 16384.0,
+  "complementary_alpha": 0.98
+}

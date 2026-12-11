@@ -1,0 +1,199 @@
+{
+  "mode": "motion",
+  "ping": {
+    "n_words": 64000,
+    "trig_word": 4000,
+    "cycles": 20
+  },
+  "forward_axis": "-y",
+  "pan_sign": -1,
+  "tilt_sign": 1,
+  "pivot_from_array_cm": [
+    -15.0,
+    8.0,
+    -9.5
+  ],
+  "smooth": 0.6,
+  "deadband_deg": 3.0,
+  "min_horizontal_cm": 4.0,
+  "lost_after_s": 15.0,
+  "home": {
+    "pan": 0.0,
+    "tilt": 0.0
+  },
+  "save_raw": false,
+  "cal_from": "hardware/mic_phase_cal.json",
+  "tilt_down_deg": -3.003,
+  "pan_at_forward_deg": 0.0,
+  "lock": {
+    "enabled": true,
+    "array_from_H_cm": [
+      30.0,
+      -2.0
+    ],
+    "pitch_sign": 1,
+    "pitch_offset_deg": 0.0,
+    "move_deg": 1.0,
+    "still_s": 1.0,
+    "desk_rest": {
+      "array_above_desk_cm": 35.0,
+      "led_above_desk_cm": 28.0
+    }
+  },
+  "spot": {
+    "enabled": true,
+    "zoom_cal": [
+      [
+        39.0,
+        40.0
+      ],
+      [
+        61.67,
+        15.0
+      ]
+    ],
+    "k_blob": 0.6,
+    "k_jitter": 2.0,
+    "margin_cm": 6.0,
+    "min_cm": 8.0,
+    "max_cm": 60.0,
+    "smooth": 0.4,
+    "n_hist": 6,
+    "focused_below_cm": 18,
+    "wide_above_cm": 35,
+    "zoom_deadband_mm": 2.0,
+    "zoom_min_interval_s": 2.0,
+    "zoom_points": [
+      {
+        "zoom": 41.74,
+        "d_cm": 12.0,
+        "h_cm": 28.0
+      },
+      {
+        "zoom": 43.84,
+        "d_cm": 10.0,
+        "h_cm": 28.0
+      },
+      {
+        "zoom": 50.65,
+        "d_cm": 14.5,
+        "h_cm": 28.0
+      },
+      {
+        "zoom": 63.54,
+        "d_cm": 10.0,
+        "h_cm": 28.0
+      },
+      {
+        "zoom": 71.44,
+        "d_cm": 11.0,
+        "h_cm": 28.0
+      }
+    ]
+  },
+  "light": {
+    "enabled": true,
+    "duty_tracking": 60.0,
+    "duty_idle": 15.0
+  },
+  "confirm_pings": 2,
+  "confirm_cm": 15.0,
+  "settle_s": 1.2,
+  "desk_margin_cm": 5.0,
+  "desk_range_cm": null,
+  "clamp_ok_deg": 30.0,
+  "min_range_cm": 24.0,
+  "rel_min_db": -2.0,
+  "phase_cal": false,
+  "median_pings": 3,
+  "point_model": {
+    "pan_sign": 1,
+    "tilt_sign": -1,
+    "straight_down_deg": 26.25,
+    "pan0_deg": -175.4,
+    "pan_gain": 1.0,
+    "pivot_RFz_cm": [
+      -6.4,
+      11.5,
+      65.4
+    ],
+    "array_above_desk_cm": 73.8
+  },
+  "target_box_RF": {
+    "R": [
+      -92,
+      -6
+    ],
+    "F": [
+      -11,
+      26
+    ]
+  },
+  "point_model_previous": {
+    "pan_sign": 1,
+    "tilt_sign": -1,
+    "straight_down_deg": -5.8,
+    "pan0_deg": -185.6,
+    "pan_gain": 1.04,
+    "pivot_RFz_cm": [
+      11.7,
+      14.3,
+      51.3
+    ],
+    "array_above_desk_cm": 63.0
+  },
+  "target_box_RF_flat": {
+    "R": [
+      -45,
+      45
+    ],
+    "F": [
+      -30,
+      40
+    ]
+  },
+  "box3d": {
+    "enabled": true,
+    "tilt_deg": 0.0,
+    "yaw_deg": 0.0,
+    "array_above_desk_cm": 73.8,
+    "array_RF_cm": [
+      -10.2,
+      -4.0
+    ],
+    "point_model_in_desk_frame": true,
+    "R": [
+      -94,
+      -4
+    ],
+    "F": [
+      -12,
+      28
+    ],
+    "z": [
+      2,
+      17
+    ],
+    "step_cm": 4,
+    "thresh_db": 9.0,
+    "provisional": true
+  },
+  "tape_RF": {
+    "A": [
+      -8.3,
+      -11.3
+    ],
+    "B": [
+      -90.3,
+      -11.3
+    ],
+    "C": [
+      -6.1,
+      25.7
+    ],
+    "D": [
+      -92.1,
+      24.7
+    ]
+  }
+}
