@@ -1,0 +1,273 @@
+{
+  "status": "VALID",
+  "why": "",
+  "frames": 408,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "baseline",
+      "label": "empty",
+      "kv": {},
+      "n_frames": 24,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:33:46"
+    },
+    {
+      "scene_id": 2,
+      "kind": "object",
+      "label": "obj=mug x=0 y=0",
+      "kv": {
+        "obj": "mug",
+        "x": "0",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_002.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:34:28"
+    },
+    {
+      "scene_id": 3,
+      "kind": "object",
+      "label": "obj=mug x=0 y=20",
+      "kv": {
+        "obj": "mug",
+        "x": "0",
+        "y": "20"
+      },
+      "n_frames": 24,
+      "photo": "scene_003.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:35:04"
+    },
+    {
+      "scene_id": 4,
+      "kind": "object",
+      "label": "obj=mug x=20 y=0",
+      "kv": {
+        "obj": "mug",
+        "x": "20",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_004.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:35:32"
+    },
+    {
+      "scene_id": 5,
+      "kind": "object",
+      "label": "obj=mug x=-20 y=0",
+      "kv": {
+        "obj": "mug",
+        "x": "-20",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_005.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:35:57"
+    },
+    {
+      "scene_id": 6,
+      "kind": "object",
+      "label": "obj=mug x=20 y=20",
+      "kv": {
+        "obj": "mug",
+        "x": "20",
+        "y": "20"
+      },
+      "n_frames": 24,
+      "photo": "scene_006.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:36:32"
+    },
+    {
+      "scene_id": 7,
+      "kind": "object",
+      "label": "obj=mug x=-20 y=20",
+      "kv": {
+        "obj": "mug",
+        "x": "-20",
+        "y": "20"
+      },
+      "n_frames": 24,
+      "photo": "scene_007.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:37:09"
+    },
+    {
+      "scene_id": 8,
+      "kind": "object",
+      "label": "obj=mug x=0 y=35",
+      "kv": {
+        "obj": "mug",
+        "x": "0",
+        "y": "35"
+      },
+      "n_frames": 24,
+      "photo": "scene_008.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:37:40"
+    },
+    {
+      "scene_id": 9,
+      "kind": "baseline",
+      "label": "empty",
+      "kv": {},
+      "n_frames": 24,
+      "photo": "scene_009.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:38:03"
+    },
+    {
+      "scene_id": 10,
+      "kind": "object",
+      "label": "obj=book x=0 y=0",
+      "kv": {
+        "obj": "book",
+        "x": "0",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_010.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:39:41"
+    },
+    {
+      "scene_id": 11,
+      "kind": "object",
+      "label": "obj=phone x=0 y=0",
+      "kv": {
+        "obj": "phone",
+        "x": "0",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_011.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:40:13"
+    },
+    {
+      "scene_id": 12,
+      "kind": "object",
+      "label": "obj=bottle x=0 y=0",
+      "kv": {
+        "obj": "bottle",
+        "x": "0",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_012.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:41:32"
+    },
+    {
+      "scene_id": 13,
+      "kind": "object",
+      "label": "obj=bowl-upside_down x=0 y=0",
+      "kv": {
+        "obj": "bowl-upside_down",
+        "x": "0",
+        "y": "0"
+      },
+      "n_frames": 24,
+      "photo": "scene_013.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:42:24"
+    },
+    {
+      "scene_id": 14,
+      "kind": "object",
+      "label": "obj=hand x=0 y=0 h=10",
+      "kv": {
+        "obj": "hand",
+        "x": "0",
+        "y": "0",
+        "h": "10"
+      },
+      "n_frames": 24,
+      "photo": "scene_014.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:43:08"
+    },
+    {
+      "scene_id": 15,
+      "kind": "object",
+      "label": "obj=two_mugs x=0 y=0 gap=20",
+      "kv": {
+        "obj": "two_mugs",
+        "x": "0",
+        "y": "0",
+        "gap": "20"
+      },
+      "n_frames": 24,
+      "photo": "scene_015.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:43:48"
+    },
+    {
+      "scene_id": 16,
+      "kind": "object",
+      "label": "obj=two_mugs x=0 y=0 gap=10",
+      "kv": {
+        "obj": "two_mugs",
+        "x": "0",
+        "y": "0",
+        "gap": "10"
+      },
+      "n_frames": 24,
+      "photo": "scene_016.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:44:16"
+    },
+    {
+      "scene_id": 17,
+      "kind": "baseline",
+      "label": "empty",
+      "kv": {},
+      "n_frames": 24,
+      "photo": "scene_017.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T17:44:47"
+    }
+  ],
+  "mb": 156.9,
+  "seconds": 675.9
+}

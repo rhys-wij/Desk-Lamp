@@ -1,0 +1,14 @@
+[
+ {
+  "time": "2026-12-09T19:03:54",
+  "scenes": [
+   6,
+   7
+  ],
+  "old": "obj=jug",
+  "new": "obj=bowl_inv",
+  "notes": null,
+  "why": "Operator (Rhys): there was no jug in round 2; the guided 'jug' steps were done with the upside-down bowl (confirmed in the scene photos)",
+  "frame_json_changed": 48
+ }
+]

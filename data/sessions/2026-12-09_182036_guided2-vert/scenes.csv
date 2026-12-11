@@ -1,0 +1,14 @@
+scene_id,kind,label,edge_gap,h,obj,x,y,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,baseline,empty,,,,,,24,scene_001.jpg,True,1,,2026-12-09T18:20:51
+2,object,obj=book_raised x=0 y=0 h=5.6,,5.6,book_raised,0,0,24,scene_002.jpg,True,3,,2026-12-09T18:22:58
+3,object,obj=book_raised x=0 y=0 h=10.9,,10.9,book_raised,0,0,24,scene_003.jpg,True,1,,2026-12-09T18:23:48
+4,object,obj=book_raised x=0 y=0 h=17.8,,17.8,book_raised,0,0,24,scene_004.jpg,True,2,,2026-12-09T18:24:32
+5,object,obj=book_raised x=0 y=0 h=29,,29,book_raised,0,0,24,scene_005.jpg,True,1,,2026-12-09T18:25:05
+6,object,obj=mug_inv x=0 y=0,,,mug_inv,0,0,24,scene_006.jpg,True,1,,2026-12-09T18:25:40
+7,object,obj=mug_inv x=-20 y=20,,,mug_inv,-20,20,24,scene_007.jpg,True,1,,2026-12-09T18:26:09
+8,object,obj=mug_inv x=0 y=30,,,mug_inv,0,30,24,scene_008.jpg,True,1,,2026-12-09T18:26:35
+9,object,obj=two_mugs_inv x=0 y=0 edge_gap=10,10,,two_mugs_inv,0,0,24,scene_009.jpg,True,1,,2026-12-09T18:27:27
+10,object,obj=two_mugs_inv x=0 y=0 edge_gap=5,5,,two_mugs_inv,0,0,24,scene_010.jpg,True,1,,2026-12-09T18:28:59
+11,object,obj=saucepan x=0 y=0,,,saucepan,0,0,24,scene_011.jpg,True,1,,2026-12-09T18:30:07
+12,object,obj=saucepan x=20 y=0,,,saucepan,20,0,24,scene_012.jpg,True,1,,2026-12-09T18:30:33
+13,baseline,empty,,,,,,24,scene_013.jpg,True,1,,2026-12-09T18:30:55

@@ -1,0 +1,8 @@
+t_s,event,detail
+4.886,baseline_start,
+6.992,baseline_done,19 frames
+6.993,prompt,mic 1
+32.953,enter,mic 1
+62.462,result,"{""mic"": 1, ""t_enter"": 32.953, ""best"": ""GP1R"", ""rise"": 0.4, ""second"": ""GP2R"", ""margin"": 0.1, ""n_frames"": 19, ""warn"": [""small margin - scratch closer to the port / harder and redo"", ""weak - was the scratching during the 2 s after Enter?""], ""kept"": false}"
+62.463,prompt,mic 1
+73.330,quit,

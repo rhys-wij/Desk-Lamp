@@ -1,0 +1,94 @@
+{
+  "status": "VALID",
+  "why": "open-ended casual logging (activity labels in events.csv)",
+  "frames": 42,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "casual",
+      "label": "working",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:34"
+    },
+    {
+      "scene_id": 2,
+      "kind": "casual",
+      "label": "working",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_002.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:37"
+    },
+    {
+      "scene_id": 3,
+      "kind": "casual",
+      "label": "working",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_003.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:40"
+    },
+    {
+      "scene_id": 4,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_004.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:43"
+    },
+    {
+      "scene_id": 5,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_005.jpg",
+      "health_ok": true,
+      "health_attempts": 4,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:47"
+    },
+    {
+      "scene_id": 6,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_006.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:50"
+    },
+    {
+      "scene_id": 7,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_007.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:53"
+    }
+  ],
+  "mb": 8.1,
+  "seconds": 23.3
+}

@@ -1,0 +1,46 @@
+{
+  "status": "VALID",
+  "why": "open-ended casual logging (activity labels in events.csv)",
+  "frames": 18,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 2,
+      "health_bad": "",
+      "t": "2026-12-09T19:05:59"
+    },
+    {
+      "scene_id": 2,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_002.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:06:02"
+    },
+    {
+      "scene_id": 3,
+      "kind": "casual",
+      "label": "typing",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_003.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T19:06:06"
+    }
+  ],
+  "mb": 3.5,
+  "seconds": 12.6
+}

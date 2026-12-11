@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-09T02:58:50",
+  "tag": "hand-wave",
+  "notes": "cluttered desk, array about 65cm off desk",
+  "host": "lamp-pi",
+  "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "git": {
+    "hash": "0c19692d6ef7642da25d762625657677e760ef56",
+    "dirty": true,
+    "branch": "data-collection"
+  },
+  "firmware_info": [
+    "INFO fw=0.1.0 git=ba7c882a99-dirty sysclk_khz=150000 clkdiv=12 instr_per_clk=4 pdm_hz=3125000 mask=0x00001FFF edge=BOTH clk_pins=0x0840C000 trig_pin=28 pwr_mask=0x000F0000 pwr=0x000F0000 max_words=96000"
+  ],
+  "tx_reply": [
+    "TX D"
+  ],
+  "capture": {
+    "n_words": 96000,
+    "trig_word": 4000,
+    "burst_cycles": 20,
+    "burst_hz": 40000,
+    "tx_mode": "D",
+    "word_hz": 6250000,
+    "pdm_hz": 3125000,
+    "frames_per_scene": 20,
+    "gap_s": 0.0
+  },
+  "hashes": {
+    "pinmap": "241f727518452a40",
+    "mic_positions": "a5456eacf1e3743d",
+    "mic_map": "652640be2943004b"
+  },
+  "camera": {
+    "enabled": true,
+    "tool": "rpicam-still",
+    "width": 2304,
+    "height": 1296,
+    "model": "Pi Camera Module 3 Wide (imx708_wide)",
+    "offset_note": "photo taken immediately before each scene's pings"
+  },
+  "coords": "x,y in cm on the desk; origin = point under the array centre; +y away from the lamp base, +x to the right looking from the base"
+}

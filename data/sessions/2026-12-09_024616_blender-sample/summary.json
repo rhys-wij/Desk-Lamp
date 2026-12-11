@@ -1,0 +1,22 @@
+{
+  "status": "VALID",
+  "why": "",
+  "frames": 30,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "object",
+      "label": "desk as-is, static",
+      "kv": {},
+      "n_frames": 30,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T02:46:48"
+    }
+  ],
+  "mb": 11.5,
+  "seconds": 31.3
+}

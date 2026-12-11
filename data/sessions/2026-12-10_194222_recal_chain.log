@@ -1,0 +1,114 @@
+=== fbcheck 19:42:22
+{"ok":true,"out":"fbcheck started"}
+
+ok True 28.0 s
+$ python3 -m head fbcheck --n 6 --span 25
+pan   +10.74 ->   -8.05   steps  -18.79  imu  -17.90  diff  -0.89
+pan    -7.16 ->  +24.95   steps  +32.11  imu  +31.33  diff  +0.77
+pan   +24.17 ->  +21.08   steps   -3.09  imu   -2.93  diff  -0.17
+pan   +21.25 ->   -2.47   steps  -23.72  imu  -22.93  diff  -0.79
+pan    -1.68 ->   +8.65   steps  +10.33  imu   +9.71  diff  +0.62
+pan    +8.03 ->   +6.53   steps   -1.50  imu   -0.93  diff  -0.57
+pan    +7.11 ->  +10.75   steps   +3.64  imu   +2.98  diff  +0.66
+tilt  +15.20 ->  +16.79   steps   +1.59  imu   +7.45  diff  -5.86
+tilt  +22.66 ->  +22.39   steps   -0.26  imu   -0.28  diff  +0.01
+tilt  +22.38 ->   -5.97   steps  -28.35  imu  -27.80  diff  -0.56
+tilt   -5.42 ->   -8.63   steps   -3.21  imu   -3.53  diff  +0.33
+tilt   -8.95 ->  +24.29   steps  +33.24  imu  +32.97  diff  +0.27
+tilt  +24.02 ->   +7.85   steps  -16.16  imu  -15.80  diff  -0.36
+tilt   +8.21 ->  +15.19   steps   +6.98  imu   +6.86  diff  +0.11
+pan: |steps - imu| median 0.66, max 0.89 deg over 7 moves
+tilt: |steps - imu| median 0.33, max 5.86 deg over 7 moves
+-> /home/rhys/luxo/sessions/fbcheck_20261210_194222.csv
+=== pointcal 19:42:51
+{"ok":true,"out":"pointcal started"}
+
+ok True 218.3 s
+$ python3 -m follow.pointcal run
+ 1 pan   -24.5 tilt   -57.0 spot (-3, 24)
+ 2 pan   -24.5 tilt   -35.0 spot (-31, 22)
+ 3 pan   -24.5 tilt   -13.0 spot (-7, 18)
+ 4 pan   -24.5 tilt     9.0 spot (19, 15)
+ 5 pan   -24.5 tilt    31.0 spot (38, 5)
+ 6 pan   -12.2 tilt    31.0 spot (39, 15)
+ 7 pan   -12.2 tilt     9.0 spot (19, 18)
+ 8 pan   -12.2 tilt   -13.0 spot (-7, 16)
+ 9 pan   -12.2 tilt   -35.0 spot (-32, 14)
+10 pan   -12.2 tilt   -57.0 spot (58, 17)
+11 pan     0.0 tilt   -57.0 spot (51, 9)
+12 pan     0.0 tilt   -35.0 spot (-30, 6)
+13 pan     0.0 tilt   -13.0 spot (-7, 14)
+14 pan     0.0 tilt     9.0 spot (19, 20)
+15 pan     0.0 tilt    31.0 spot (40, 24)
+16 pan    12.3 tilt    31.0 spot (34, 34)
+17 pan    12.3 tilt     9.0 spot (18, 21)
+18 pan    12.3 tilt   -13.0 spot (-6, 11)
+19 pan    12.3 tilt   -35.0 spot (-27, -1)
+20 pan    12.3 tilt   -57.0 spot (-12, -14)
+21 pan    24.5 tilt   -57.0 spot (-55, -32)
+22 pan    24.5 tilt   -35.0 spot (-22, -7)
+23 pan    24.5 tilt   -13.0 spot (-5, 8)
+24 pan    24.5 tilt     9.0 spot (16, 22)
+25 pan    24.5 tilt    31.0 spot (32, 37)
+saved /home/rhys/luxo/sessions/2026-12-10_194255_pointcal
+25 poses with a spot, 25 inside the desk area
+median 24.6 cm mean 44.2  pan_sign -1 tilt_sign -1 straight_down 16 pan_zero_az -50
+median 24.6 cm mean 44.2  pan_sign -1 tilt_sign +1 straight_down 16 pan_zero_az 130
+median 24.9 cm mean 43.6  pan_sign -1 tilt_sign -1 straight_down 16 pan_zero_az -45
+median 24.9 cm mean 43.6  pan_sign -1 tilt_sign +1 straight_down 16 pan_zero_az 135
+median 25.1 cm mean 44.4  pan_sign -1 tilt_sign -1 straight_down 14 pan_zero_az -55
+$ python3 -m follow.pointfit
+n 25 median 2.1 cm, 75pct 4.4
+ps 1 ts 1 straight_down -3.1 pan0 -13.1 gain 1.00 pivot R 3.8 F 15.5 height-above-pivot 8.4
+per pose err [67.0, 2.0, 2.0, 5.0, 3.0, 2.0, 4.0, 1.0, 2.0, 129.0, 121.0, 2.0, 1.0, 4.0, 0.0, 4.0, 4.0, 1.0, 2.0, 52.0, 2.0, 2.0, 2.0, 3.0, 2.0]
+
+fit median 2.1
+APPLIED
+
+straight down (camera fit) -5.80 -> -3.10, in the same label frame as the beam-IMU tilt model
+$ python3 -m head fbsync
+tilt: 31.0 -> +31.05 (from the IMU)
+=== pointcheck 19:46:32
+{"ok":true,"out":"pointcheck started"}
+
+ok True 96.5 s
+$ python3 -m follow.pointcal check
+12 desk points reachable inside the envelope: [(-40, -20), (-40, -5), (-25, -5), (-40, 10), (-25, 10), (-10, 10), (20, 10), (35, 10), (-40, 25), (-25, 25), (20, 25), (35, 25)]
+target ( -40, -20) -> pan    25.9 tilt  -49.0 -> spot (-50, -28)  error 13.3 cm
+target ( -40,  -5) -> pan    12.0 tilt  -44.6 -> spot (-40, -8)  error 3.5 cm
+target ( -25,  -5) -> pan    22.3 tilt  -36.0 -> spot (-25, -7)  error 2.0 cm
+target ( -40, +10) -> pan    -5.9 tilt  -42.1 -> spot (-42, 7)  error 3.3 cm
+target ( -25, +10) -> pan    -2.3 tilt  -31.3 -> spot (-25, 9)  error 0.7 cm
+target ( -10, +10) -> pan     8.6 tilt  -18.3 -> spot (-8, 10)  error 1.7 cm
+target ( +20, +10) -> pan   -31.9 tilt   14.3 -> spot (23, 12)  error 3.9 cm
+target ( +35, +10) -> pan   -23.1 tilt   27.0 -> spot (35, 12)  error 1.5 cm
+target ( -40, +25) -> pan   -25.3 tilt  -42.5 -> spot (-43, 22)  error 4.1 cm
+target ( -25, +25) -> pan   -31.4 tilt  -32.1 -> spot (-28, 24)  error 2.9 cm
+target ( +20, +25) -> pan    17.3 tilt   15.9 -> spot (21, 23)  error 2.2 cm
+target ( +35, +25) -> pan     3.8 tilt   27.8 -> spot (34, 26)  error 1.4 cm
+pointing error: median 2.6 cm, max 13.3 cm (12 points)  -> /home/rhys/luxo/sessions/2026-12-10_194636_pointcheck
+12 reachable targets inside the envelope
+    head: tilt imu: off by +2.20 deg: -49.02 -> -46.82
+target ( -40, -20) pan  +25.9 tilt  -49.0 (imu -49.05) -> camera (-48.4,-28.0)  err 11.6 cm  7.2 s
+target ( -40,  -5) pan  +12.0 tilt  -44.6 (imu -44.58) -> camera (-39.0, -8.9)  err  4.0 cm  3.8 s
+    head: tilt imu: off by -0.95 deg: -36.02 -> -36.97
+target ( -25,  -5) pan  +22.3 tilt  -36.0 (imu -35.97) -> camera (-23.8, -7.4)  err  2.7 cm  3.8 s
+    head: tilt imu: off by +1.18 deg: -42.06 -> -40.88
+target ( -40, +10) pan   -5.9 tilt  -42.1 (imu -42.21) -> camera (-40.9, +6.4)  err  3.7 cm  6.7 s
+    head: tilt imu: off by -1.21 deg: -31.34 -> -32.55
+target ( -25, +10) pan   -2.3 tilt  -31.3 (imu -31.3) -> camera (-24.5, +8.7)  err  1.4 cm  3.2 s
+target ( -10, +10) pan   +8.6 tilt  -18.3 (imu -18.69) -> camera ( -8.0,+10.0)  err  2.0 cm  3.4 s
+    head: tilt imu: off by -1.26 deg: +14.29 -> +13.03
+target ( +20, +10) pan  -31.9 tilt  +14.3 (imu 14.24) -> camera (+22.2,+12.1)  err  3.0 cm  8.5 s
+    head: pan imu: skipped +1.01 deg (together): -23.11 -> -24.12
+target ( +35, +10) pan  -23.1 tilt  +27.0 (imu 27.07) -> camera (+33.7,+12.6)  err  2.9 cm  3.6 s
+    head: pan imu: skipped -0.78 deg (together): -25.34 -> -24.56
+    head: tilt imu: off by +2.14 deg: -42.47 -> -40.33
+target ( -40, +25) pan  -25.4 tilt  -42.5 (imu -42.49) -> camera (-42.2,+21.8)  err  3.9 cm  7.2 s
+    head: tilt imu: off by -1.19 deg: -32.14 -> -33.34
+target ( -25, +25) pan  -31.4 tilt  -32.2 (imu -32.22) -> camera (-27.2,+23.1)  err  2.9 cm  3.3 s
+target ( +20, +25) pan  +17.3 tilt  +15.9 (imu 15.44) -> camera (+20.1,+22.8)  err  2.2 cm  9.0 s
+    head: tilt imu: off by -0.64 deg: +27.75 -> +27.12
+target ( +35, +25) pan   +3.8 tilt  +27.8 (imu 27.7) -> camera (+32.5,+25.7)  err  2.6 cm  4.4 s
+steering: median 2.9 cm, 75% 3.9, max 11.6 over 12 -> /home/rhys/luxo/sessions/2026-12-10_194811_steertest_together.csv
+=== chain done 19:49:42

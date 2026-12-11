@@ -1,0 +1,2 @@
+scene_id,kind,label,obj,x,y,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,object,obj=mug x=0 y=0,mug,0,0,36,scene_001.jpg,True,1,,2026-12-09T17:45:30

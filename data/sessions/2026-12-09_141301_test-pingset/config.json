@@ -1,0 +1,105 @@
+{
+  "created": "2026-12-09T14:13:01",
+  "tag": "test-pingset",
+  "notes": "Claude deploy test of firmware 0.2.0 ping sets + 1080p video",
+  "host": "lamp-pi",
+  "platform": "Linux-6.18.65+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "git": {
+    "hash": "cbc9cb5f9006e81844254f9bced420d9b61d4319",
+    "dirty": true,
+    "branch": "data-collection"
+  },
+  "firmware_info": [
+    "INFO fw=0.2.0 git=f220f603e1-dirty sysclk_khz=150000 clkdiv=12 instr_per_clk=4 pdm_hz=3125000 mask=0x00001FFF edge=BOTH clk_pins=0x0840C000 trig_pin=28 pwr_mask=0x000F0000 pwr=0x000F0000 max_words=96000"
+  ],
+  "tx_reply": [
+    "TX D"
+  ],
+  "capture": {
+    "n_words": 96000,
+    "trig_word": 4000,
+    "burst_cycles": 20,
+    "burst_hz": 40000,
+    "tx_mode": "D",
+    "word_hz": 6250000,
+    "pdm_hz": 3125000,
+    "frames_per_scene": 16,
+    "frames_per_wave": 2,
+    "gap_s": 0.0,
+    "ping_set": "full",
+    "waves": [
+      {
+        "name": "40x20",
+        "f0": 40000,
+        "f1": 40000,
+        "cycles": 20,
+        "chirp": false
+      },
+      {
+        "name": "40x5",
+        "f0": 40000,
+        "f1": 40000,
+        "cycles": 5,
+        "chirp": false
+      },
+      {
+        "name": "40x60",
+        "f0": 40000,
+        "f1": 40000,
+        "cycles": 60,
+        "chirp": false
+      },
+      {
+        "name": "38x20",
+        "f0": 38000,
+        "f1": 38000,
+        "cycles": 20,
+        "chirp": false
+      },
+      {
+        "name": "42x20",
+        "f0": 42000,
+        "f1": 42000,
+        "cycles": 20,
+        "chirp": false
+      },
+      {
+        "name": "38-42x40",
+        "f0": 38000,
+        "f1": 42000,
+        "cycles": 40,
+        "chirp": true
+      },
+      {
+        "name": "42-38x40",
+        "f0": 42000,
+        "f1": 38000,
+        "cycles": 40,
+        "chirp": true
+      },
+      {
+        "name": "36-44x60",
+        "f0": 36000,
+        "f1": 44000,
+        "cycles": 60,
+        "chirp": true
+      }
+    ],
+    "wave_note": "burst_cycles/burst_hz describe the reference wave (waves[0]); every frame's json and manifest row name its own wave"
+  },
+  "hashes": {
+    "pinmap": "241f727518452a40",
+    "mic_positions": "a5456eacf1e3743d",
+    "mic_map": "652640be2943004b"
+  },
+  "camera": {
+    "enabled": true,
+    "tool": "dashboard /snapshot.jpg (1920x1080); rpicam-still 2304x1296 fallback",
+    "video": "1920x1080 25 fps MJPEG (Quality.HIGH) -> video.mp4 (h264_v4l2m2m 16 Mbit/s or x264 CRF 18)",
+    "width": 1920,
+    "height": 1080,
+    "model": "Pi Camera Module 3 Wide (imx708_wide)",
+    "offset_note": "photo taken immediately before each scene's pings"
+  },
+  "coords": "x,y in cm on the desk; origin = point under the array centre; +y away from the lamp base, +x to the right looking from the base"
+}

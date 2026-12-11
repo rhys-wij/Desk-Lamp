@@ -1,0 +1,10 @@
+scene_id,kind,label,h,obj,x,y,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,baseline,empty,,,,,24,scene_001.jpg,True,1,,2026-12-09T18:39:32
+2,object,obj=mug_inv x=0 y=0,,mug_inv,0,0,24,scene_002.jpg,True,1,,2026-12-09T18:40:01
+3,object,obj=mug_inv x=0 y=20,,mug_inv,0,20,24,scene_003.jpg,True,1,,2026-12-09T18:40:29
+4,object,obj=mug_inv x=0 y=40,,mug_inv,0,40,24,scene_004.jpg,True,2,,2026-12-09T18:40:53
+5,object,obj=mug_inv x=20 y=0,,mug_inv,20,0,24,scene_005.jpg,True,2,,2026-12-09T18:41:28
+6,object,obj=bowl_inv x=0 y=0,,bowl_inv,0,0,24,scene_006.jpg,True,2,,2026-12-09T18:41:56
+7,object,obj=bowl_inv x=0 y=40,,bowl_inv,0,40,24,scene_007.jpg,True,2,,2026-12-09T18:42:24
+8,object,obj=hand x=0 y=20 h=15,15,hand,0,20,24,scene_008.jpg,True,1,,2026-12-09T18:43:08
+9,baseline,empty,,,,,24,scene_009.jpg,True,1,,2026-12-09T18:43:27

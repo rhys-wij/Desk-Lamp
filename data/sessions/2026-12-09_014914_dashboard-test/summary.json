@@ -1,0 +1,22 @@
+{
+  "status": "VALID",
+  "why": "no mic_map.csv at record time (slots only)",
+  "frames": 6,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "baseline",
+      "label": "empty",
+      "kv": {},
+      "n_frames": 6,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T01:49:20"
+    }
+  ],
+  "mb": 2.3,
+  "seconds": 5.5
+}

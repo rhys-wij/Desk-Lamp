@@ -1,0 +1,2 @@
+scene_id,kind,label,gesture,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,object,gesture=swipe,swipe,150,scene_001.jpg,True,1,,2026-12-09T18:45:00

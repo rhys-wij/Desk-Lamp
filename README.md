@@ -13,8 +13,9 @@ A motorised desk spotlight that uses ultrasonic echoes to detect movement and po
 | `analysis/` | Appendix figure scripts and the data they read |
 | `sim/` | Design-stage simulations ([README](sim/README.md)) |
 | `appendix/` | Figures cited in the report ([README](appendix/README.md)) |
+| `data/` | Recorded sessions and the MQTT log ([README](data/README.md)) |
 | `docs/` | Pin map; `docs/tests/` holds the calibration data behind the appendix |
-| `sessions/` | Runtime output; empty in the repo. Raw recordings (~50 GB) available on request |
+| `sessions/` | Runtime output; empty in the repo |
 
 ## Quick start
 

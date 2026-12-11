@@ -1,0 +1,24 @@
+{
+  "status": "VALID",
+  "why": "",
+  "frames": 40,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "object",
+      "label": "gesture=swipe",
+      "kv": {
+        "gesture": "swipe"
+      },
+      "n_frames": 40,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T17:51:25"
+    }
+  ],
+  "mb": 15.4,
+  "seconds": 80.4
+}

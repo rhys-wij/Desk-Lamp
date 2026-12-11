@@ -1,0 +1,15 @@
+=== fbcal 19:39:11
+{"ok":true,"out":"fbcal started"}
+
+ok True 156.5 s
+$ python3 -m head fbcal
+envelope: pan [-35.0, +35.0], tilt [-60.0, +34.0]
+pan: gain +1.0210 (from the 3 least-skipping of 6 moves; steps lost per move at cal: [0.0, -1.2, 3.8, 3.0, 1.7, 3.3] %) -> ON
+samples -> /home/rhys/luxo/sessions/fbcal_20261210_193911.csv
+tilt: hinge [-0.74079, -0.67056, -0.03978], circle radius 0.982 g (centre offset 0.044 g, off-plane 0.013 g), direction -1, pan axis lean 3.8 deg (from the IMU), absolute from the straight-down reference (2026-12-10 19:01) = -5.80 -> ON
+  step labels vs IMU over the sweep: [-3.52, -4.12, -4.69, -5.18, -5.3, -5.67, -5.81, -4.1, -4.19, -5.06, -5.54, -5.65, -6.04, -6.14, -3.59, -4.3, -4.3, -4.79, -4.92, -5.32, -5.46] deg (non-zero = steps lost during cal)
+  extrusion sag over the head poses: up to 0.17 deg (allowed for in the arm-pose check)
+tilt label synced from the IMU: +20.75 -> +15.31
+=== fbcheck 19:41:49
+{"ok":true,"out":"fbcheck started"}
+

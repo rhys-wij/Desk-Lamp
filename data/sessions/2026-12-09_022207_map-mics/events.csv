@@ -1,0 +1,11 @@
+t_s,event,detail
+2.717,baseline_start,
+4.875,baseline_done,19 frames
+4.875,prompt,mic 1
+33.797,enter,mic 1
+46.917,result,"{""mic"": 1, ""t_enter"": 33.797, ""best"": ""GP8R"", ""rise"": 0.3, ""second"": ""GP3L"", ""margin"": 0.1, ""n_frames"": 19, ""warn"": [""small margin - scratch closer to the port / harder and redo"", ""weak - was the scratching during the 2 s after Enter?""], ""kept"": false}"
+46.917,prompt,mic 1
+53.729,enter,mic 1
+171.573,result,"{""mic"": 1, ""t_enter"": 53.729, ""best"": ""GP3L"", ""rise"": 0.2, ""second"": ""GP6R"", ""margin"": 0.1, ""n_frames"": 19, ""warn"": [""small margin - scratch closer to the port / harder and redo"", ""weak - was the scratching during the 2 s after Enter?""], ""kept"": false}"
+171.573,prompt,mic 1
+172.783,quit,

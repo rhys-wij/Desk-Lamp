@@ -1,0 +1,2 @@
+scene_id,kind,label,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,baseline,empty,6,scene_001.jpg,True,1,,2026-12-09T01:49:20

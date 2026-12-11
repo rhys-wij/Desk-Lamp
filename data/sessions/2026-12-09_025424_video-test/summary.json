@@ -1,0 +1,22 @@
+{
+  "status": "VALID",
+  "why": "",
+  "frames": 10,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "object",
+      "label": "video test",
+      "kv": {},
+      "n_frames": 10,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T02:54:35"
+    }
+  ],
+  "mb": 3.8,
+  "seconds": 11.0
+}

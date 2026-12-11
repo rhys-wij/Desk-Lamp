@@ -1,0 +1,277 @@
+{
+  "info": "INFO fw=0.2.0 git=f220f603e1-dirty sysclk_khz=150000 clkdiv=12 instr_per_clk=4 pdm_hz=3125000 mask=0x00001FFF edge=BOTH clk_pins=0x0840C000 trig_pin=28 pwr_mask=0x000F0000 pwr=0x000F0000 max_words=96000",
+  "clktest": [
+    "CLKTEST pin=13 hyst=1 period=64 clkdiv=16 freq_hz=2343750 gate_ms=100 edges=0 expected=234375 err=-234375 FAIL",
+    "CLKTEST pin=13 hyst=1 period=48 clkdiv=12 freq_hz=3125000 gate_ms=100 edges=0 expected=312500 err=-312500 FAIL"
+  ],
+  "slots": {
+    "GP0L": {
+      "density": 0.501,
+      "toggle": 0.695,
+      "held": 0.511,
+      "band_db": -118.4,
+      "state": "alive",
+      "floor": 0.00013432255248452854,
+      "peak_db": 76.1,
+      "first_us": 3.4,
+      "peak_us": 619.0
+    },
+    "GP0R": {
+      "density": 0.5,
+      "toggle": 0.7,
+      "held": 0.483,
+      "band_db": -119.0,
+      "state": "alive",
+      "floor": 0.00014294032251911088,
+      "peak_db": 77.4,
+      "first_us": 0.0,
+      "peak_us": 610.2
+    },
+    "GP1L": {
+      "density": 0.501,
+      "toggle": 0.709,
+      "held": 0.503,
+      "band_db": -118.1,
+      "state": "alive",
+      "floor": 0.00019546750590889806,
+      "peak_db": 61.2,
+      "first_us": 55.8,
+      "peak_us": 497.8
+    },
+    "GP1R": {
+      "density": 0.501,
+      "toggle": 0.702,
+      "held": 0.487,
+      "band_db": -118.8,
+      "state": "alive",
+      "floor": 0.00014253276716914623,
+      "peak_db": 74.0,
+      "first_us": 53.4,
+      "peak_us": 630.4
+    },
+    "GP2L": {
+      "density": 0.5,
+      "toggle": 0.698,
+      "held": 0.495,
+      "band_db": -119.0,
+      "state": "alive",
+      "floor": 0.00013040241224685056,
+      "peak_db": 68.2,
+      "first_us": 56.5,
+      "peak_us": 640.8
+    },
+    "GP2R": {
+      "density": 0.5,
+      "toggle": 0.705,
+      "held": 0.495,
+      "band_db": -118.8,
+      "state": "alive",
+      "floor": 0.00013438622971889824,
+      "peak_db": 70.7,
+      "first_us": 81.3,
+      "peak_us": 682.9
+    },
+    "GP3L": {
+      "density": 0.501,
+      "toggle": 0.695,
+      "held": 0.501,
+      "band_db": -117.8,
+      "state": "alive",
+      "floor": 0.00018392102104060172,
+      "peak_db": 76.1,
+      "first_us": 0.2,
+      "peak_us": 613.9
+    },
+    "GP3R": {
+      "density": 0.501,
+      "toggle": 0.698,
+      "held": 0.509,
+      "band_db": -117.2,
+      "state": "alive",
+      "floor": 0.00013879110539754955,
+      "peak_db": 76.1,
+      "first_us": 0.0,
+      "peak_us": 626.9
+    },
+    "GP4L": {
+      "density": 0.501,
+      "toggle": 0.697,
+      "held": 0.498,
+      "band_db": -115.8,
+      "state": "alive",
+      "floor": 0.0001467098048795263,
+      "peak_db": 68.7,
+      "first_us": 69.6,
+      "peak_us": 910.2
+    },
+    "GP4R": {
+      "density": 0.501,
+      "toggle": 0.698,
+      "held": 0.499,
+      "band_db": -119.0,
+      "state": "alive",
+      "floor": 0.00011946105616769264,
+      "peak_db": 68.2,
+      "first_us": 69.1,
+      "peak_us": 895.7
+    },
+    "GP5L": {
+      "density": 0.5,
+      "toggle": 0.697,
+      "held": 0.506,
+      "band_db": -117.2,
+      "state": "alive",
+      "floor": 0.00018902794600284998,
+      "peak_db": 73.8,
+      "first_us": 34.4,
+      "peak_us": 667.7
+    },
+    "GP5R": {
+      "density": 0.5,
+      "toggle": 0.701,
+      "held": 0.495,
+      "band_db": -118.3,
+      "state": "alive",
+      "floor": 0.00013495462772841166,
+      "peak_db": 71.7,
+      "first_us": 42.2,
+      "peak_us": 599.4
+    },
+    "GP6L": {
+      "density": 0.501,
+      "toggle": 0.696,
+      "held": 0.519,
+      "band_db": -118.3,
+      "state": "alive",
+      "floor": 0.00020080558366194608,
+      "peak_db": 59.9,
+      "first_us": 13.3,
+      "peak_us": 574.2
+    },
+    "GP6R": {
+      "density": 0.501,
+      "toggle": 0.702,
+      "held": 0.484,
+      "band_db": -116.9,
+      "state": "alive",
+      "floor": 0.0001946317506196071,
+      "peak_db": 71.5,
+      "first_us": 19.8,
+      "peak_us": 447.0
+    },
+    "GP7L": {
+      "density": 0.501,
+      "toggle": 0.698,
+      "held": 0.498,
+      "band_db": -118.7,
+      "state": "alive",
+      "floor": 0.0001308357903580507,
+      "peak_db": 77.0,
+      "first_us": 23.5,
+      "peak_us": 665.4
+    },
+    "GP7R": {
+      "density": 0.5,
+      "toggle": 0.692,
+      "held": 0.497,
+      "band_db": -117.4,
+      "state": "alive",
+      "floor": 0.00012947692738261675,
+      "peak_db": 66.0,
+      "first_us": 28.8,
+      "peak_us": 612.2
+    },
+    "GP8L": {
+      "density": 0.501,
+      "toggle": 0.692,
+      "held": 0.511,
+      "band_db": -118.1,
+      "state": "alive",
+      "floor": 0.00019203610224462613,
+      "peak_db": 68.9,
+      "first_us": 60.6,
+      "peak_us": 653.6
+    },
+    "GP8R": {
+      "density": 0.501,
+      "toggle": 0.696,
+      "held": 0.489,
+      "band_db": -117.7,
+      "state": "alive",
+      "floor": 0.00011664052484742334,
+      "peak_db": 73.0,
+      "first_us": 24.6,
+      "peak_us": 566.7
+    },
+    "GP9L": {
+      "density": 0.5,
+      "toggle": 0.704,
+      "held": 0.502,
+      "band_db": -118.0,
+      "state": "alive",
+      "floor": 0.00018605257294034534,
+      "peak_db": 59.7,
+      "first_us": 127.2,
+      "peak_us": 429.0
+    },
+    "GP9R": {
+      "density": 0.501,
+      "toggle": 0.698,
+      "held": 0.5,
+      "band_db": -116.8,
+      "state": "alive",
+      "floor": 0.0002090539868465226,
+      "peak_db": 54.7,
+      "first_us": 138.6,
+      "peak_us": 651.5
+    },
+    "GP10L": {
+      "density": 0.0,
+      "toggle": 0.0,
+      "held": 1.0,
+      "band_db": -Infinity,
+      "state": "stuck-0"
+    },
+    "GP10R": {
+      "density": 0.0,
+      "toggle": 0.0,
+      "held": 1.0,
+      "band_db": -Infinity,
+      "state": "stuck-0"
+    },
+    "GP11L": {
+      "density": 0.0,
+      "toggle": 0.0,
+      "held": 1.0,
+      "band_db": -Infinity,
+      "state": "stuck-0"
+    },
+    "GP11R": {
+      "density": 0.0,
+      "toggle": 0.0,
+      "held": 1.0,
+      "band_db": -Infinity,
+      "state": "stuck-0"
+    },
+    "GP12L": {
+      "density": 0.0,
+      "toggle": 0.0,
+      "held": 1.0,
+      "band_db": -Infinity,
+      "state": "stuck-0"
+    },
+    "GP12R": {
+      "density": 0.0,
+      "toggle": 0.0,
+      "held": 1.0,
+      "band_db": -Infinity,
+      "state": "stuck-0"
+    }
+  },
+  "dead_pins": {
+    "10": "open (nothing connected)",
+    "11": "open (nothing connected)",
+    "12": "open (nothing connected)"
+  },
+  "power_map": {}
+}

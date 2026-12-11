@@ -1,0 +1,55 @@
+{
+  "map": {},
+  "results": [
+    {
+      "mic": 1,
+      "t_enter": 33.797,
+      "best": "GP8R",
+      "rise": 0.3,
+      "second": "GP3L",
+      "margin": 0.1,
+      "n_frames": 19,
+      "warn": [
+        "small margin - scratch closer to the port / harder and redo",
+        "weak - was the scratching during the 2 s after Enter?"
+      ],
+      "kept": false
+    },
+    {
+      "mic": 1,
+      "t_enter": 53.729,
+      "best": "GP3L",
+      "rise": 0.2,
+      "second": "GP6R",
+      "margin": 0.1,
+      "n_frames": 19,
+      "warn": [
+        "small margin - scratch closer to the port / harder and redo",
+        "weak - was the scratching during the 2 s after Enter?"
+      ],
+      "kept": false
+    }
+  ],
+  "baseline_db": {
+    "GP0L": -67.69879538316155,
+    "GP0R": -67.60981280301402,
+    "GP1L": -67.37019333232563,
+    "GP1R": -67.4614846902038,
+    "GP2L": -67.7227888051774,
+    "GP2R": -67.5545506459853,
+    "GP3L": -67.76066089367306,
+    "GP3R": -67.65129737023794,
+    "GP4L": -67.50036294135187,
+    "GP4R": -67.53042144630571,
+    "GP5L": -67.43787902639534,
+    "GP5R": -67.63234618362608,
+    "GP6L": -67.6368484156573,
+    "GP6R": -67.78042671436084,
+    "GP7L": -67.54056262270346,
+    "GP7R": -67.68218423201844,
+    "GP8L": -67.63695204012049,
+    "GP8R": -67.6262897565942,
+    "GP9L": -67.59944425150165,
+    "GP9R": -67.83916212997545
+  }
+}

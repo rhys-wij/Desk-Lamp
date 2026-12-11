@@ -1,0 +1,4 @@
+scene_id,kind,label,obj,x,y,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,baseline,empty,,,,4,scene_001.jpg,True,1,,2026-12-09T02:02:08
+2,object,obj=desk_as_is x=0 y=0,desk_as_is,0,0,4,scene_002.jpg,True,1,,2026-12-09T02:02:14
+3,baseline,empty,,,,4,scene_003.jpg,True,1,,2026-12-09T02:02:27

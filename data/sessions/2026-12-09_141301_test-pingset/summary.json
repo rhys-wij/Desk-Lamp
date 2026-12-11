@@ -1,0 +1,22 @@
+{
+  "status": "VALID",
+  "why": "",
+  "frames": 16,
+  "bad_crc": 0,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "object",
+      "label": "test empty desk",
+      "kv": {},
+      "n_frames": 16,
+      "photo": "scene_001.jpg",
+      "health_ok": true,
+      "health_attempts": 1,
+      "health_bad": "",
+      "t": "2026-12-09T14:13:12"
+    }
+  ],
+  "mb": 6.2,
+  "seconds": 10.6
+}

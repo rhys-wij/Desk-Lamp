@@ -1,0 +1,14 @@
+[
+ {
+  "time": "2026-12-09T19:03:54",
+  "scenes": [],
+  "old": null,
+  "new": null,
+  "notes": [
+   "jug height 5.5 cm",
+   "upside-down bowl height 5.5 cm (entered as 'jug')"
+  ],
+  "why": "Operator (Rhys): there was no jug in round 2; the guided 'jug' steps were done with the upside-down bowl (confirmed in the scene photos)",
+  "frame_json_changed": 0
+ }
+]

@@ -1,0 +1,8 @@
+scene_id,kind,label,n_frames,photo,health_ok,health_attempts,health_bad,time
+1,casual,working,6,scene_001.jpg,True,1,,2026-12-09T19:05:34
+2,casual,working,6,scene_002.jpg,True,1,,2026-12-09T19:05:37
+3,casual,working,6,scene_003.jpg,True,1,,2026-12-09T19:05:40
+4,casual,typing,6,scene_004.jpg,True,1,,2026-12-09T19:05:43
+5,casual,typing,6,scene_005.jpg,True,4,,2026-12-09T19:05:47
+6,casual,typing,6,scene_006.jpg,True,1,,2026-12-09T19:05:50
+7,casual,typing,6,scene_007.jpg,True,1,,2026-12-09T19:05:53
